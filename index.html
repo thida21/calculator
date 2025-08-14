@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the calculator */
+        body {
+            font-family: "Inter", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5; /* Light gray background */
+        }
+        .calculator-container {
+            background-color: #ffffff; /* White background for the calculator */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+            max-width: 320px; /* Max width for calculator */
+        }
+        .calc-button {
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .calc-button:active {
+            transform: scale(0.98);
+        }
+        /* Specific styling for operator and equal buttons */
+        .operator-button {
+            background-color: #fed7aa; /* Light orange */
+            color: #ea580c; /* Darker orange text */
+        }
+        .equal-button {
+            background-color: #10b981; /* Green */
+            color: white;
+            font-weight: bold;
+        }
+        .clear-button {
+            background-color: #ef4444; /* Red */
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <!-- Main container for the calculator -->
+    <div class="calculator-container p-6 rounded-2xl shadow-xl border border-gray-200 w-full max-w-xs mx-4 sm:mx-auto">
+        <h1 class="text-2xl font-bold text-gray-800 mb-4 text-center">Calculator</h1>
+        <!-- Calculator display area -->
+        <form name="frm" class="mb-4">
+            <label for="result-display" class="block text-gray-700 text-lg font-medium mb-2">Result:</label>
+            <input type="text" name="txtResult" id="result-display" class="w-full h-16 text-right text-3xl p-3 mb-4 rounded-xl border-2 border-gray-300 bg-gray-50 text-gray-900 focus:outline-none focus:border-blue-500 shadow-inner" readonly>
+        </form>
+
+        <!-- Calculator buttons layout -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Row 1: Numbers 1-4 -->
+            <div>
+                <input type="button" value="1" onclick="calc('1')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 calc-button w-full h-16 text-2xl rounded-xl cursor-pointer">
+            </div>
+            <div>
+                <input type="button" value="2" onclick="calc('2')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 calc-button w-full h-16 text-2xl rounded-xl cursor-pointer">
+            </div>
+            <div>
+                <input type="button" value="3" onclick="calc('3')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 calc-button w-full h-16 text-2xl rounded-xl cursor-pointer">
+            </div>
+            <!-- Operator: Plus (+) -->
+            <div>
+                <input type="button" value="+" onclick="calc('+')" class="operator-button calc-button w-full h-16 text-2xl rounded-xl cursor-pointer hover:opacity-90">
+            </div>
+
+
+            <!-- Row 2: Numbers 5-8 -->
+            <div>
+                <input type="button" value="5" onclick="calc('5')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 calc-button w-full h-16 text-2xl rounded-xl cursor-pointer">
+            </div>
+            <div>
+                <input type="button" value="6" onclick="calc('6')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 calc-button w-full h-16 text-2xl rounded-xl cursor-pointer">
+            </div>
+            <div>
+                <input type="button" value="7" onclick="calc('7')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 calc-button w-full h-16 text-2xl rounded-xl cursor-pointer">
+            </div>
+            <!-- Operator: Minus (-) -->
+            <div>
+                <input type="button" value="-" onclick="calc('-')" class="operator-button calc-button w-full h-16 text-2xl rounded-xl cursor-pointer hover:opacity-90">
+            </div>
+
+            <!-- Row 3: Numbers 9, 0, C -->
+            <div>
+                <input type="button" value="9" onclick="calc('9')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 calc-button w-full h-16 text-2xl rounded-xl cursor-pointer">
+            </div>
+            <div>
+                <input type="button" value="0" onclick="calc('0')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 calc-button w-full h-16 text-2xl rounded-xl cursor-pointer">
+            </div>
+            <!-- Clear button -->
+            <div>
+                <input type="button" value="C" onclick="clearResult()" class="clear-button w-full h-16 text-2xl rounded-xl cursor-pointer hover:opacity-90 flex items-center justify-center">
+            </div>
+            <!-- Operator: Multiply (*) -->
+            <div>
+                <input type="button" value="*" onclick="calc('*')" class="operator-button calc-button w-full h-16 text-2xl rounded-xl cursor-pointer hover:opacity-90">
+            </div>
+
+            <!-- Row 4: Operators / and = -->
+            <div>
+                <input type="button" value="/" onclick="calc('/')" class="operator-button calc-button w-full h-16 text-2xl rounded-xl cursor-pointer hover:opacity-90">
+            </div>
+            <!-- Equal button -->
+            <div class="col-span-3">
+                <input type="button" value="=" onclick="calc('=')" class="equal-button calc-button w-full h-16 text-2xl rounded-xl cursor-pointer hover:opacity-90">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * The `calc` function handles button clicks for numbers and operators,
+         * updating the display or performing calculations.
+         * @param {string} value The value of the button clicked (e.g., '1', '+', '=').
+         */
+        function calc(value) {
+            const display = document.frm.txtResult; // Accessing the input field by form name and element name.
+            if (value === '=') {
+                try {
+                    // Evaluate the expression in the display.
+                    // Using eval() can be risky if input is not carefully controlled.
+                    // For a simple calculator without external inputs, it's a common approach.
+                    display.value = eval(display.value);
+                } catch (e) {
+                    // If an error occurs during evaluation (e.g., invalid expression),
+                    // display "Error".
+                    display.value = 'Error';
+                }
+            } else {
+                // For numbers and operators, append the value to the current display.
+                display.value += value;
+            }
+        }
+
+        /**
+         * The `clearResult` function clears the calculator display.
+         */
+        function clearResult() {
+            document.frm.txtResult.value = ''; // Set the display value to an empty string.
+        }
+    </script>
+</body>
+</html>
